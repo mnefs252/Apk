@@ -222,7 +222,7 @@ class MainActivity : Activity() {
         if (animate) popChip(qualityChips[i])
     }
 
-    private fun setProgress(p: Int) {
+    private fun updateProgress(p: Int) {
         val v = p.coerceIn(0, 100)
         barFill.animate().scaleX(v / 100f).setDuration(250).start()
         barLabel.text = "$v%"
@@ -523,7 +523,7 @@ class MainActivity : Activity() {
             val timedOut = AtomicBoolean(false)
             val done = AtomicBoolean(false)
             ui {
-                setProgress(0)
+                updateProgress(0)
                 statusText.text = "Percobaan $attempt dari $total..."
                 appendLog("--- percobaan $attempt ---")
             }
@@ -547,7 +547,7 @@ class MainActivity : Activity() {
                 YoutubeDL.getInstance().execute(req, processId) { p, _, line ->
                     if (line.startsWith("[download]") || line.contains("time=")) seen.set(true)
                     ui {
-                        if (p >= 0f) setProgress(p.toInt())
+                        if (p >= 0f) updateProgress(p.toInt())
                         if (line.startsWith("[download]")) {
                             statusText.text = line.trim()
                         } else {
@@ -588,7 +588,7 @@ class MainActivity : Activity() {
 
         cancelled = false
         setBusy(true)
-        setProgress(0)
+        updateProgress(0)
         logText.text = ""
         statusText.text = "Memulai..."
         flashStatus(WHITE, false)
@@ -609,7 +609,7 @@ class MainActivity : Activity() {
                     if (saveToDownloads(f)) saved.add(f.name)
                 }
                 ui {
-                    setProgress(100)
+                    updateProgress(100)
                     statusText.text = "SELESAI! Tersimpan di Download/Downloader:\n" + saved.joinToString("\n")
                     setBusy(false)
                     flashStatus(GREEN, false)
