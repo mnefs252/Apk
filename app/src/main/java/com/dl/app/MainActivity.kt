@@ -100,11 +100,22 @@ class MainActivity : Activity() {
         radioVideo.isChecked = true
 
         qualitySpinner = Spinner(this).apply {
-            adapter = ArrayAdapter(
+            adapter = object : ArrayAdapter<String>(
                 this@MainActivity,
                 android.R.layout.simple_spinner_dropdown_item,
                 qualities
-            )
+            ) {
+                override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+                    val v = super.getView(position, convertView, parent)
+                    (v as? TextView)?.setTextColor(Color.BLACK)
+                    return v
+                }
+                override fun getDropDownView(position: Int, convertView: View?, parent: ViewGroup): View {
+                    val v = super.getDropDownView(position, convertView, parent)
+                    (v as? TextView)?.setTextColor(Color.BLACK)
+                    return v
+                }
+            }
         }
         add(TextView(this).apply { text = "Kualitas video maksimum:" }, 8)
         add(qualitySpinner, 0)
@@ -219,6 +230,11 @@ class MainActivity : Activity() {
                 req.addOption("--no-playlist")
                 req.addOption("--no-mtime")
                 req.addOption("--restrict-filenames")
+                req.addOption("--concurrent-fragments", "4")
+                req.addOption("--socket-timeout", "30")
+                req.addOption("--retries", "10")
+                req.addOption("--fragment-retries", "10")
+                req.addOption("--newline")
                 req.addOption("-o", tmp.absolutePath + "/%(title).80s.%(ext)s")
 
                 if (audioOnly) {
@@ -235,8 +251,12 @@ class MainActivity : Activity() {
                 YoutubeDL.getInstance().execute(req, processId) { p, eta, line ->
                     ui {
                         if (p >= 0f) progress.progress = p.toInt().coerceIn(0, 100)
-                        statusText.text = "Mengunduh... ${p.toInt().coerceAtLeast(0)}% (sisa ${eta}d)"
-                        if (!line.startsWith("[download]")) appendLog(line)
+                        if (line.startsWith("[download]")) {
+                            statusText.text = line.trim()
+                        } else {
+                            statusText.text = "Memproses..."
+                            appendLog(line)
+                        }
                     }
                 }
 
