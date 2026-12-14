@@ -1,9 +1,9 @@
-# Video Downloader (APK)
+# DownX (APK)
 
 Cara build:
 1. Buat repo baru di GitHub, upload SEMUA isi folder ini (termasuk folder .github).
 2. Buka tab Actions > Build APK > tunggu hijau.
-3. Buka run terakhir > Artifacts > VideoDownloader-APK > unduh, ekstrak, install.
+3. Buka run terakhir > Artifacts > DownX-APK > unduh, ekstrak, install.
 
 Pemakaian:
 - Tempel link atau Share link dari aplikasi lain ke app ini.
